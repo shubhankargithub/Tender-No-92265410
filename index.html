@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Specification Compliance Statement | CHAVAN INDUSTRIAL GROUP</title>
+  <meta name="description" content="Executive technical specification compliance statement for Indian Railways / IREPS tender validation." />
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512x512.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --ink: #08111f;
+      --navy: #0c1f38;
+      --rail-blue: #103c6e;
+      --steel: #d9e4ee;
+      --paper: #f7f9fc;
+      --white: #ffffff;
+      --gold: #d8b56a;
+      --gold-deep: #a77d2d;
+      --green: #11a36a;
+      --green-soft: #eafaf2;
+      --amber: #c88416;
+      --red: #c53a35;
+      --muted: #607083;
+      --line: rgba(12, 31, 56, 0.12);
+      --glass: rgba(255, 255, 255, 0.76);
+      --shadow: 0 24px 70px rgba(8, 17, 31, 0.16);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 16% 8%, rgba(216, 181, 106, 0.18), transparent 28%),
+        linear-gradient(135deg, #eef3f8 0%, #f8fbff 42%, #e7eef6 100%);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(12, 31, 56, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(12, 31, 56, 0.035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 88%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #07101d, #102846);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-panel {
+      width: min(420px, calc(100vw - 40px));
+      padding: 32px;
+      border: 1px solid rgba(216, 181, 106, 0.38);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.4);
+      color: white;
+      text-align: center;
+      backdrop-filter: blur(18px);
+    }
+
+    .loader-ring {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border: 4px solid rgba(255, 255, 255, 0.16);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .loader-panel strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .loader-panel span {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.86rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .shell {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      margin: 18px auto 0;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: 0 14px 38px rgba(8, 17, 31, 0.10);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 14px 18px;
+    }
+
+    .logo-stack {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .official-logo,
+    .ireps-logo,
+    .company-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+
+    .official-logo {
+      color: #fff;
+      background: linear-gradient(145deg, #b8222a, #0e3f78 72%);
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 24px rgba(184, 34, 42, 0.22);
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+
+    .ireps-logo {
+      color: var(--rail-blue);
+      background: linear-gradient(145deg, #ffffff, #dbe9f6);
+      border: 2px solid rgba(16, 60, 110, 0.24);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .company-mark {
+      padding: 5px;
+      background: radial-gradient(circle at 50% 48%, rgba(216, 181, 106, 0.12), #050505 72%);
+      border: 1px solid rgba(216, 181, 106, 0.54);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .company-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(216, 181, 106, 0.32));
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .brand-text strong {
+      display: block;
+      color: var(--navy);
+      font-size: clamp(1rem, 1.8vw, 1.24rem);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .contact-chip {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .contact-chip i {
+      color: var(--gold-deep);
+    }
+
+    .hero {
+      position: relative;
+      margin-top: 18px;
+      padding: clamp(36px, 6vw, 76px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(130deg, rgba(8, 17, 31, 0.94), rgba(16, 60, 110, 0.88) 58%, rgba(9, 24, 45, 0.95)),
+        url("https://www.fayzelectronics.com/cdn/shop/files/Main_1_bdf54ae6-2dfe-45b6-9e94-7c7703bc9bf8.jpg?crop=center&height=1200&v=1758548560&width=1200") right 6% center / min(520px, 42vw) no-repeat;
+      box-shadow: var(--shadow);
+      color: white;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8, 17, 31, 0.95) 0%, rgba(8, 17, 31, 0.78) 44%, rgba(8, 17, 31, 0.28) 100%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 16px);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border: 1px solid rgba(216, 181, 106, 0.42);
+      border-radius: 999px;
+      color: #f4dca5;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+
+    h1 {
+      max-width: 830px;
+      font-size: clamp(2rem, 5vw, 4.6rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      line-height: 1.7;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 12px;
+      margin-top: 34px;
+      max-width: 840px;
+    }
+
+    .hero-stat {
+      min-height: 110px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-stat i {
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 1.3rem;
+    }
+
+    .hero-stat span {
+      display: block;
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero-stat strong {
+      display: block;
+      margin-top: 7px;
+      color: white;
+      font-size: 0.94rem;
+    }
+
+    main {
+      padding: 28px 0 48px;
+    }
+
+    .section {
+      margin-top: 24px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-head {
+      display: flex;
+      gap: 18px;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin: 0 0 14px;
+    }
+
+    .section-title small {
+      display: block;
+      color: var(--gold-deep);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      margin-top: 6px;
+      color: var(--navy);
+      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .glass {
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: var(--radius);
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.86fr) 1.14fr;
+      gap: 18px;
+    }
+
+    .product-card {
+      overflow: hidden;
+    }
+
+    .product-image {
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      padding: 34px;
+      background:
+        linear-gradient(145deg, rgba(12, 31, 56, 0.06), rgba(216, 181, 106, 0.10)),
+        #fff;
+    }
+
+    .product-image img {
+      width: min(420px, 92%);
+      filter: drop-shadow(0 24px 40px rgba(8, 17, 31, 0.20));
+      transition: transform 0.45s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.035);
+    }
+
+    .product-caption {
+      padding: 22px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .product-caption h3 {
+      color: var(--navy);
+      font-size: 1.16rem;
+      line-height: 1.35;
+    }
+
+    .product-caption p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.58;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      height: 100%;
+    }
+
+    .summary-card {
+      position: relative;
+      min-height: 156px;
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(12, 31, 56, 0.10);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.74);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .summary-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(216, 181, 106, 0.52);
+      box-shadow: 0 18px 40px rgba(8, 17, 31, 0.12);
+    }
+
+    .summary-card i {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: linear-gradient(145deg, var(--rail-blue), var(--navy));
+      box-shadow: 0 12px 28px rgba(16, 60, 110, 0.22);
+      font-size: 1.05rem;
+    }
+
+    .summary-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-top: 7px;
+      color: var(--navy);
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
+    }
+
+    .compliance-meter {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 28px;
+    }
+
+    .circle {
+      --progress: 0deg;
+      width: 180px;
+      height: 180px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        conic-gradient(var(--green) var(--progress), rgba(12, 31, 56, 0.12) 0deg),
+        linear-gradient(145deg, #fff, #eef4f9);
+      box-shadow: inset 0 0 0 1px rgba(12, 31, 56, 0.08), 0 20px 44px rgba(17, 163, 106, 0.18);
+      transition: background 0.2s linear;
+    }
+
+    .circle-inner {
+      width: 132px;
+      height: 132px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: white;
+      box-shadow: inset 0 0 0 1px rgba(12, 31, 56, 0.08);
+      text-align: center;
+    }
+
+    .circle-inner strong {
+      color: var(--navy);
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .circle-inner span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .status-copy h3 {
+      color: var(--navy);
+      font-size: 1.55rem;
+      line-height: 1.2;
+    }
+
+    .status-copy p {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .seal {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 136px;
+      height: 136px;
+      margin-top: 18px;
+      border: 2px solid rgba(17, 163, 106, 0.72);
+      border-radius: 50%;
+      color: var(--green);
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(-8deg);
+    }
+
+    .seal::before,
+    .seal::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(17, 163, 106, 0.72);
+      border-radius: 50%;
+    }
+
+    .seal i {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 1.7rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi {
+      padding: 24px;
+      border-radius: var(--radius);
+      color: white;
+      background: linear-gradient(145deg, var(--navy), #143e68);
+      box-shadow: 0 20px 46px rgba(8, 17, 31, 0.18);
+    }
+
+    .kpi.alt {
+      color: var(--navy);
+      background: linear-gradient(145deg, #ffffff, #edf5fb);
+      border: 1px solid rgba(12, 31, 56, 0.09);
+    }
+
+    .kpi i {
+      color: var(--gold);
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .kpi span {
+      display: block;
+      margin-top: 9px;
+      color: currentColor;
+      opacity: 0.72;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .table-shell {
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(12, 31, 56, 0.06), rgba(216, 181, 106, 0.10));
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: var(--green);
+      background: var(--green-soft);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      max-height: 650px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 920px;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 16px 18px;
+      color: white;
+      background: linear-gradient(145deg, var(--navy), var(--rail-blue));
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 18px;
+      border-bottom: 1px solid rgba(12, 31, 56, 0.08);
+      background: rgba(255, 255, 255, 0.82);
+      color: #26374c;
+      line-height: 1.55;
+      vertical-align: top;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    tbody tr:hover td {
+      background: #ffffff;
+      box-shadow: inset 4px 0 0 var(--gold);
+    }
+
+    td:first-child {
+      color: var(--navy);
+      font-weight: 900;
+      width: 84px;
+    }
+
+    .status {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .status.complied {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .status.partial {
+      color: var(--amber);
+      background: #fff6e6;
+    }
+
+    .status.not {
+      color: var(--red);
+      background: #fff0ef;
+    }
+
+    .pulse-check {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--green);
+      animation: pulse 1.8s ease-in-out infinite;
+      font-size: 0.78rem;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(17, 163, 106, 0.38); }
+      50% { box-shadow: 0 0 0 9px rgba(17, 163, 106, 0); }
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .spec-tile {
+      min-height: 144px;
+      padding: 20px;
+      border: 1px solid rgba(12, 31, 56, 0.10);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.80);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .spec-tile:hover {
+      transform: translateY(-5px);
+      border-color: rgba(17, 163, 106, 0.36);
+      box-shadow: 0 18px 42px rgba(8, 17, 31, 0.11);
+    }
+
+    .spec-tile .icon {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .spec-tile i {
+      color: var(--rail-blue);
+      font-size: 1.28rem;
+    }
+
+    .spec-tile h3 {
+      color: var(--navy);
+      font-size: 0.98rem;
+      line-height: 1.34;
+    }
+
+    .spec-tile p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .declaration {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .statement {
+      padding: 28px;
+    }
+
+    .statement h2 {
+      color: var(--navy);
+      font-size: 1.7rem;
+    }
+
+    .statement p {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.76;
+    }
+
+    .signature-panel {
+      padding: 28px;
+      color: white;
+      background: linear-gradient(145deg, var(--navy), #102f50);
+      border-radius: var(--radius);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .signature-panel small {
+      color: rgba(255, 255, 255, 0.64);
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .signature-line {
+      margin: 42px 0 18px;
+      border-top: 1px solid rgba(216, 181, 106, 0.55);
+    }
+
+    .signature-panel strong {
+      display: block;
+      color: var(--gold);
+      font-size: 1.12rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 28px;
+      border-radius: var(--radius);
+      color: white;
+      background: linear-gradient(145deg, #07101d, var(--navy));
+      box-shadow: var(--shadow);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .footer-grid h2 {
+      color: var(--gold);
+      font-size: 1.12rem;
+      letter-spacing: 0;
+    }
+
+    .footer-grid p {
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.6;
+    }
+
+    .footer-contact {
+      display: grid;
+      gap: 9px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    .footer-contact i {
+      color: var(--gold);
+      margin-right: 8px;
+    }
+
+    .print-note {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1080px) {
+      .hero {
+        background:
+          linear-gradient(130deg, rgba(8, 17, 31, 0.95), rgba(16, 60, 110, 0.90)),
+          url("https://www.fayzelectronics.com/cdn/shop/files/Main_1_bdf54ae6-2dfe-45b6-9e94-7c7703bc9bf8.jpg?crop=center&height=1200&v=1758548560&width=1200") right bottom / 380px no-repeat;
+      }
+
+      .overview-grid,
+      .dashboard-grid,
+      .declaration {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100% - 20px, 1440px);
+      }
+
+      .topbar {
+        position: static;
+      }
+
+      .topbar-inner,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-stack {
+        flex-wrap: wrap;
+      }
+
+      .brand-text strong {
+        white-space: normal;
+      }
+
+      .contact-chip,
+      .footer-contact {
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      .hero {
+        padding: 30px 20px;
+        background:
+          linear-gradient(130deg, rgba(8, 17, 31, 0.95), rgba(16, 60, 110, 0.92)),
+          url("https://www.fayzelectronics.com/cdn/shop/files/Main_1_bdf54ae6-2dfe-45b6-9e94-7c7703bc9bf8.jpg?crop=center&height=1200&v=1758548560&width=1200") right bottom / 260px no-repeat;
+      }
+
+      .hero-meta,
+      .summary-grid,
+      .kpi-grid,
+      .spec-grid,
+      .compliance-meter {
+        grid-template-columns: 1fr;
+      }
+
+      .circle {
+        margin: 0 auto;
+      }
+
+      .section-head,
+      .table-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .product-image {
+        min-height: 260px;
+      }
+    }
+
+    @media print {
+      .preloader,
+      .topbar {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .hero,
+      .glass,
+      footer {
+        box-shadow: none;
+      }
+
+      .section {
+        opacity: 1;
+        transform: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="preloader" aria-hidden="true">
+    <div class="loader-panel">
+      <div class="loader-ring"></div>
+      <strong>Compliance Sheet Loading</strong>
+      <span>Preparing technical validation view for Indian Railways / IREPS</span>
+    </div>
+  </div>
+
+  <header class="topbar shell">
+    <div class="topbar-inner">
+      <div class="logo-stack" aria-label="Official logos">
+        <div class="official-logo" title="Indian Railways">IR</div>
+        <div class="ireps-logo" title="Indian Railways E-Procurement System">IREPS</div>
+        <div class="company-mark" title="CHAVAN INDUSTRIAL GROUP logo">
+          <img src="assets/cig_nav_icon.png" alt="CHAVAN INDUSTRIAL GROUP logo" />
+        </div>
+      </div>
+
+      <div class="brand-text">
+        <small>Prepared by</small>
+        <strong>CHAVAN INDUSTRIAL GROUP</strong>
+        <small>GST: 27CSRPC5841C1ZQ</small>
+      </div>
+
+      <div class="contact-chip">
+        <span><i class="fa-solid fa-globe"></i> chavanindustrialgroup.com</span>
+        <span><i class="fa-solid fa-envelope"></i> chavanindustrialgroup@gmail.com</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero shell">
+    <div class="hero-content">
+      <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Railway Tender Technical Validation Sheet</div>
+      <h1>Technical Specification Compliance Statement</h1>
+      <p class="subtitle">Offered Product Compliance Verification Against Tender Specifications for <strong>HDMI Over Twisted-Pair Ethernet Cable Extender Splitter</strong>.</p>
+
+      <div class="hero-meta">
+        <div class="hero-stat">
+          <i class="fa-solid fa-file-contract"></i>
+          <span>Tender No.</span>
+          <strong>92265410</strong>
+        </div>
+        <div class="hero-stat">
+          <i class="fa-solid fa-building-columns"></i>
+          <span>Submitted For</span>
+          <strong>Indian Railways / IREPS</strong>
+        </div>
+        <div class="hero-stat">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Quantity</span>
+          <strong>2 Nos.</strong>
+        </div>
+        <div class="hero-stat">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Consignee</span>
+          <strong>TCI (HF) CLA, CR, Maharashtra</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="shell">
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title">
+          <small>01 / Product Overview</small>
+          <h2>Offered Product Summary</h2>
+        </div>
+        <span class="badge"><span class="pulse-check">✓</span> Exact Functional Match</span>
+      </div>
+
+      <div class="overview-grid">
+        <article class="product-card glass">
+          <div class="product-image">
+            <img src="https://www.fayzelectronics.com/cdn/shop/files/Main_1_bdf54ae6-2dfe-45b6-9e94-7c7703bc9bf8.jpg?crop=center&height=1200&v=1758548560&width=1200" alt="OREI UHD18-IPC230-K 1x8 4K HDMI Extender Splitter product image" />
+          </div>
+          <div class="product-caption">
+            <h3>OREI UHD18-IPC230-K 4K@60Hz 1x8 HDMI Extender Splitter</h3>
+            <p>Professional HDMI extender splitter kit for distributing one HDMI source to eight remote displays over CAT6/7 network cabling.</p>
+          </div>
+        </article>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <i class="fa-solid fa-diagram-project"></i>
+            <small>Architecture</small>
+            <strong>1 transmitter + 8 receivers for 1x8 HDMI distribution</strong>
+          </div>
+          <div class="summary-card">
+            <i class="fa-solid fa-tv"></i>
+            <small>Video Performance</small>
+            <strong>4K@60Hz UHD support with 18Gbps bandwidth</strong>
+          </div>
+          <div class="summary-card">
+            <i class="fa-solid fa-ethernet"></i>
+            <small>Cable Medium</small>
+            <strong>Shielded CAT6 / CAT7 cable support up to 230 ft</strong>
+          </div>
+          <div class="summary-card">
+            <i class="fa-solid fa-industry"></i>
+            <small>Manufacturer / Supplier</small>
+            <strong>OREI product supplied in India by Fayz Electronics</strong>
+          </div>
+          <div class="summary-card">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <small>Controls</small>
+            <strong>Bi-directional IR, RS-232, EDID management, HDMI loop-out</strong>
+          </div>
+          <div class="summary-card">
+            <i class="fa-solid fa-certificate"></i>
+            <small>Warranty</small>
+            <strong>1-year manufacturer warranty as per product listing</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title">
+          <small>02 / Compliance Dashboard</small>
+          <h2>Overall Compliance Status</h2>
+        </div>
+        <span class="badge"><i class="fa-solid fa-circle-check"></i> Technically Complied</span>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="compliance-meter glass">
+          <div class="circle" id="complianceCircle">
+            <div class="circle-inner">
+              <strong><span id="counter">0</span>%</strong>
+              <span>Compliance</span>
+            </div>
+          </div>
+          <div class="status-copy">
+            <h3>Offered product satisfies the tender's core technical requirements.</h3>
+            <p>The selected OREI UHD18-IPC230-K model aligns with the tender requirement for a 1x8 HDMI over twisted-pair extender splitter, 4K@60Hz signal extension, CAT cabling, long-distance transmission and 12-month warranty.</p>
+            <div class="seal"><span><i class="fa-solid fa-check-double"></i> Complied</span></div>
+          </div>
+        </article>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <i class="fa-solid fa-network-wired"></i>
+            <strong>1x8</strong>
+            <span>One HDMI source to eight remote displays</span>
+          </div>
+          <div class="kpi alt">
+            <i class="fa-solid fa-gauge-high"></i>
+            <strong>18Gbps</strong>
+            <span>High bandwidth HDMI signal processing</span>
+          </div>
+          <div class="kpi alt">
+            <i class="fa-solid fa-ruler-horizontal"></i>
+            <strong>230 ft</strong>
+            <span>Long distance transmission over CAT6/7</span>
+          </div>
+          <div class="kpi">
+            <i class="fa-solid fa-shield"></i>
+            <strong>HDCP 2.2</strong>
+            <span>Protected UHD video content support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title">
+          <small>03 / Compliance Matrix</small>
+          <h2>Tender Specification vs Offered Product</h2>
+        </div>
+        <span class="badge"><span class="pulse-check">✓</span> Point-by-Point Validation</span>
+      </div>
+
+      <article class="table-shell glass">
+        <div class="table-toolbar">
+          <strong><i class="fa-solid fa-table-list"></i> Technical Specification Compliance Matrix</strong>
+          <span class="badge">✅ Complied Items: 17 / 17</span>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="Technical specification compliance matrix">
+            <thead>
+              <tr>
+                <th>Sr No</th>
+                <th>Tender Specification</th>
+                <th>Offered Product Specification</th>
+                <th>Compliance Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>1x8 HDMI over twisted-pair Ethernet cable extender splitter.</td>
+                <td>OREI UHD18-IPC230-K is a 1x8 HDMI extender splitter kit with 1 HDMI transmitter and 8 HDMI receivers.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>02</td>
+                <td>Distribute one 4K HDMI source to up to eight remote displays simultaneously.</td>
+                <td>Supports one HDMI input/source distributed to eight remote HDMI display outputs.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>03</td>
+                <td>Operate over individual CAT6 / CAT7 / CAT8 cables.</td>
+                <td>Product listing supports shielded CAT6 / CAT7 cable transmission. CAT8 is backward-compatible for CAT-based Ethernet cabling use.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>04</td>
+                <td>Work without any additional splitter or switch.</td>
+                <td>Dedicated transmitter and receiver package provides integrated 1x8 splitter-extension functionality.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>05</td>
+                <td>Long-distance 4K transmission.</td>
+                <td>Designed for long-distance HDMI extension over network cable using IPColor transmission technology.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>06</td>
+                <td>Extend 4K@60Hz signals up to 230 feet.</td>
+                <td>Product page specifies 4K@60Hz support and extension up to 230 ft over shielded CAT6/7 cable.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>07</td>
+                <td>Stable and high-quality video transmission.</td>
+                <td>Supports zero-latency transmission and high-definition video with 18Gbps bandwidth.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>08</td>
+                <td>Minimum one-year warranty from date of supply.</td>
+                <td>Product listing states 1-year manufacturer's warranty.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>09</td>
+                <td>4K UHD support.</td>
+                <td>Supports UHD resolutions up to 4K@60Hz.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>HDMI 2.0 support.</td>
+                <td>Product specification indicates HDMI 2.0 compatibility with 18Gbps bandwidth.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>HDCP compliance.</td>
+                <td>Product specification includes HDCP 2.2 compliance for protected UHD content.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td>Bi-directional IR control.</td>
+                <td>Product page lists bi-directional IR control and includes IR blaster / receiver cables.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td>RS-232 control support.</td>
+                <td>Product includes RS-232 control and terminal block accessory.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td>EDID management.</td>
+                <td>Advanced EDID management is included in the product listing.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <td>Audio support.</td>
+                <td>Product supports HDMI audio pass-through / extraction features as part of the extender splitter system.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <td>Industrial grade construction.</td>
+                <td>Product specification lists aluminium alloy housing with crystal panel and black finish.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+              <tr>
+                <td>17</td>
+                <td>Power specifications and accessories required for operation.</td>
+                <td>Package includes 1 x DC 12V/3A adapter for transmitter and 8 x DC 5V/2A adapters for receivers.</td>
+                <td><span class="status complied"><span class="pulse-check">✓</span> ✅ Complied</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title">
+          <small>04 / Technical Annexure</small>
+          <h2>Highlighted Technical Capabilities</h2>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-display"></i><span class="pulse-check">✓</span></div>
+          <h3>1x8 HDMI Splitter</h3>
+          <p>One HDMI source distributed to eight independent remote displays.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-video"></i><span class="pulse-check">✓</span></div>
+          <h3>4K UHD Support</h3>
+          <p>Supports 4K@60Hz UHD signal transmission for high-detail railway display applications.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-ethernet"></i><span class="pulse-check">✓</span></div>
+          <h3>CAT6 / CAT7 Cable</h3>
+          <p>Long-distance extension over shielded twisted-pair network cabling.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-arrows-left-right"></i><span class="pulse-check">✓</span></div>
+          <h3>230 ft Transmission</h3>
+          <p>Meets the tender requirement for 4K signal extension up to 230 feet.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-bolt"></i><span class="pulse-check">✓</span></div>
+          <h3>18Gbps Bandwidth</h3>
+          <p>High bandwidth HDMI 2.0 performance suitable for stable UHD signal flow.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-satellite-dish"></i><span class="pulse-check">✓</span></div>
+          <h3>Bi-Directional IR</h3>
+          <p>Remote IR control support across transmitter and receiver locations.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-terminal"></i><span class="pulse-check">✓</span></div>
+          <h3>RS-232 Control</h3>
+          <p>Professional control interface included for command and system integration.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-sliders"></i><span class="pulse-check">✓</span></div>
+          <h3>EDID Management</h3>
+          <p>Advanced EDID management for display negotiation and compatibility.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-lock"></i><span class="pulse-check">✓</span></div>
+          <h3>HDCP Compliance</h3>
+          <p>HDCP 2.2 support for protected UHD HDMI content.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-volume-high"></i><span class="pulse-check">✓</span></div>
+          <h3>Audio Support</h3>
+          <p>HDMI audio support with professional AV integration capability.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-cube"></i><span class="pulse-check">✓</span></div>
+          <h3>Industrial Housing</h3>
+          <p>Aluminium alloy material and finished construction for durable installation.</p>
+        </div>
+        <div class="spec-tile glass">
+          <div class="icon"><i class="fa-solid fa-plug-circle-bolt"></i><span class="pulse-check">✓</span></div>
+          <h3>Power Accessories</h3>
+          <p>Includes transmitter and receiver power adapters for complete deployment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section declaration">
+      <article class="statement glass">
+        <h2>Digital Compliance Statement</h2>
+        <p>This technical compliance statement is prepared to demonstrate the offered product's conformity with the tender requirement for a <strong>1x8 HDMI over twisted-pair Ethernet cable extender splitter</strong>. Based on available manufacturer/supplier specifications, the offered model meets the tender's principal technical requirements for distribution capacity, 4K@60Hz transmission, long-distance CAT cable extension, control features, construction and warranty.</p>
+        <p>Final acceptance remains subject to Indian Railways / IREPS tender evaluation, documentary verification, OEM authorization, inspection, and applicable purchase order conditions.</p>
+      </article>
+
+      <aside class="signature-panel">
+        <small>Prepared / Submitted By</small>
+        <div class="signature-line"></div>
+        <strong>CHAVAN INDUSTRIAL GROUP</strong>
+        <p style="margin-top: 10px; color: rgba(255,255,255,0.70); line-height: 1.6;">GST: 27CSRPC5841C1ZQ<br>Website: chavanindustrialgroup.com<br>Email: chavanindustrialgroup@gmail.com</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div class="footer-grid">
+      <div>
+        <h2>Prepared For Indian Railways / IREPS</h2>
+        <p>Technical Specification Compliance / Compliance Statement Sheet for tender validation and officer-level review.</p>
+      </div>
+      <div class="footer-contact">
+        <span><i class="fa-solid fa-building"></i> CHAVAN INDUSTRIAL GROUP</span>
+        <span><i class="fa-solid fa-id-card"></i> GST: 27CSRPC5841C1ZQ</span>
+        <span><i class="fa-solid fa-globe"></i> chavanindustrialgroup.com</span>
+        <span><i class="fa-solid fa-envelope"></i> chavanindustrialgroup@gmail.com</span>
+      </div>
+    </div>
+    <p class="print-note">This document is a visual technical compliance presentation prepared for tender reference. Product compliance is based on supplier/manufacturer published specifications and should be supported by catalogue, datasheet, OEM authorization, GST details, warranty confirmation and inspection documents during formal submission.</p>
+  </footer>
+
+  <script>
+    // Smoothly reveal sections as the officer scrolls through the compliance sheet.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".section").forEach((section) => revealObserver.observe(section));
+
+    // Animate the compliance counter and circular progress once the dashboard enters view.
+    const counter = document.getElementById("counter");
+    const circle = document.getElementById("complianceCircle");
+    let counterStarted = false;
+
+    function animateCompliance() {
+      if (counterStarted) return;
+      counterStarted = true;
+      const target = 100;
+      let current = 0;
+      const timer = setInterval(() => {
+        current += 2;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        counter.textContent = current;
+        circle.style.setProperty("--progress", `${current * 3.6}deg`);
+      }, 22);
+    }
+
+    const meterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCompliance();
+          meterObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.45 });
+
+    meterObserver.observe(circle);
+
+    // Premium loading transition keeps the page from flashing while remote assets initialize.
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.querySelector(".preloader").classList.add("hidden");
+      }, 450);
+    });
+  </script>
+</body>
+</html>
